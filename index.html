@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Mattee</title>
+  <link rel="icon" href="/file/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- NOISE OVERLAY -->
+  <div class="noise"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <img src="/file/logo.png" alt="Logo" class="nav-avatar" />
+      <span class="nav-name">Mattee</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#home" class="nav-link active">Home</a></li>
+      <li><a href="#about" class="nav-link">About</a></li>
+      <li><a href="#skills" class="nav-link">Skills</a></li>
+      <li><a href="#projects" class="nav-link">Projects</a></li>
+      <li><a href="donate.html" class="nav-link nav-donate">☕ Donate</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#home" class="mob-link">Home</a></li>
+      <li><a href="#about" class="mob-link">About</a></li>
+      <li><a href="#skills" class="mob-link">Skills</a></li>
+      <li><a href="#projects" class="mob-link">Projects</a></li>
+      <li><a href="donate.html" class="mob-link mob-donate">☕ Donate</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <section id="home" class="hero">
+    <div class="hero-bg-grid"></div>
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        <span>Almost always available for projects</span>
+      </div>
+      <h1 class="hero-title">
+        Hi, I am<br />
+        <span class="hero-name gradient-text">Mattee</span> 👋
+      </h1>
+      <p class="hero-sub">
+        I'm a passionate Italian developer, always ready to learn new things.<br />
+        I create digital experiences with care and creativity.
+      </p>
+      <div class="hero-btns">
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="donate.html" class="btn btn-ghost">☕ Buy a Coffee</a>
+      </div>
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="t-dot red"></span>
+          <span class="t-dot yellow"></span>
+          <span class="t-dot green"></span>
+          <span class="t-title">Terminal ~ root@vps.mattee</span>
+        </div>
+        <div class="terminal-body">
+          <span class="t-prompt">root@vps.mattee:~$</span>
+          <span class="t-cmd" id="typedText"></span>
+          <span class="cursor">▊</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="avatar-wrap">
+        <img src="/file/logo.png" alt="Profile" class="avatar-img" />
+        <div class="avatar-ring"></div>
+        <div class="avatar-ring ring2"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"> </span>
+        <h2>About me!</h2>
+      </div>
+      <div class="about-grid">
+        <div class="about-text">
+          <p>
+            I'm a passionate developer with experience in web development, Discord bots, and apps. I enjoy building things that have a real impact, with attention to detail and code quality.
+          </p>
+          <p>
+            When I'm not programming, I'm exploring new technologies, listening to music, and always looking for new challenges to take on.
+          </p>
+          <div class="about-stats">
+            <div class="stat">
+              <span class="stat-num">3+</span>
+              <span class="stat-label">Projects</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">2+</span>
+              <span class="stat-label">exp. years</span>
+            </div>
+            <div class="stat">
+              <span class="stat-num">∞</span>
+              <span class="stat-label">passion</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-card">
+          <div class="code-block">
+            <span class="cb-line"><span class="cb-key">const</span> <span class="cb-var">dev</span> = {</span>
+            <span class="cb-line">  <span class="cb-prop">name</span>: <span class="cb-str">"Mattee"</span>,</span>
+            <span class="cb-line">  <span class="cb-prop">role</span>: <span class="cb-str">"JR Developer"</span>,</span>
+            <span class="cb-line">  <span class="cb-prop">loves</span>: [<span class="cb-str">"code"</span>, <span class="cb-str">"music"</span>],</span>
+            <span class="cb-line">  <span class="cb-prop">available</span>: <span class="cb-bool">a lot of</span>,</span>
+            <span class="cb-line">};</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SKILLS -->
+  <section id="skills" class="skills section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"> </span>
+        <h2>Technologies</h2>
+        <p class="section-sub">Technologies and tools I use</p>
+      </div>
+      <div id="skills-content"></div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section id="projects" class="projects section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag"> </span>
+        <h2>Projects</h2>
+        <p class="section-sub">Things I've Built</p>
+      </div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">© 2026 Matteee</span>
+      <div class="footer-links">
+        <a href="https://github.com/matteee-aria?tab=repositories" target="_blank" class="footer-link">GitHub</a>
+        <a href="donate.html" class="footer-link">☕ Donate</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MUSIC PLAYER -->
+  <div class="music-player" id="musicPlayer">
+    <div class="vinyl-wrap" id="vinylWrap">
+      <img src="/file/logo.png" alt="vinyl" class="vinyl-img" id="vinylImg" />
+    </div>
+    <div class="music-info">
+      <span class="music-title">Divenire Ludovico Enaudi</span>
+      <span class="music-artist">♪ Now playing</span>
+    </div>
+    <button class="music-btn" id="musicBtn" aria-label="Play/Pause">▶</button>
+    <audio id="audioPlayer" src="/file/divenire.mp3" loop></audio>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

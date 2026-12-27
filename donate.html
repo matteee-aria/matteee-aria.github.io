@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Donate — Mattee</title>
+  <link rel="icon" href="/file/logo.png" type="image/png" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="noise"></div>
+
+  <!-- NAV -->
+  <nav id="navbar">
+    <div class="nav-logo">
+      <img src="/file/logo.png" alt="Logo" class="nav-avatar" />
+      <span class="nav-name">Mattee</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html#home" class="nav-link">Home</a></li>
+      <li><a href="index.html#about" class="nav-link">About</a></li>
+      <li><a href="index.html#skills" class="nav-link">Skills</a></li>
+      <li><a href="index.html#projects" class="nav-link">Projects</a></li>
+      <li><a href="donate.html" class="nav-link nav-donate active">☕ Donate</a></li>
+    </ul>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="index.html#home" class="mob-link">Home</a></li>
+      <li><a href="index.html#about" class="mob-link">About</a></li>
+      <li><a href="index.html#skills" class="mob-link">Skills</a></li>
+      <li><a href="index.html#projects" class="mob-link">Projects</a></li>
+      <li><a href="donate.html" class="mob-link mob-donate">☕ Donate</a></li>
+    </ul>
+  </div>
+
+  <!-- DONATE CONTENT -->
+  <main class="donate-page">
+    <div class="donate-card">
+      <span class="donate-emoji">☕</span>
+      <h1>Buy me a Coffee</h1>
+      <p>
+        If you like my work and want to support me, you can buy me a coffee!
+        Every contribution helps me continue creating open source projects and free content.
+      </p>
+
+
+      <!-- MAIN CTA -->
+      <!-- 
+        PERSONALIZZA: Sostituisci href con il tuo link Buy Me a Coffee, Ko-fi, o PayPal.
+        Esempio Ko-fi:   https://ko-fi.com/tuonome
+        Esempio BMAC:    https://www.buymeacoffee.com/tuonome
+        Esempio PayPal:  https://paypal.me/tuonome
+      -->
+      <a href="https://paypal.me/mattee05" target="_blank" class="btn-coffee" id="donateBtn">
+        <span>💲</span>
+        <span id="donateBtnText">Offer a coffee! Free choice</span>
+      </a>
+
+    </div>
+
+    <!-- THANK YOU MESSAGE (hidden by default) -->
+    <div id="thankYou" style="display:none; margin-top: 24px; text-align:center;">
+      <p style="color: var(--accent3); font-size: 1.1rem;">Thank youu ❤️</p>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="footer-copy">© 2026 Developer</span>
+      <div class="footer-links">
+        <a href="index.html" class="footer-link">← Torna al Portfolio</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Amount selector
+    const amounts = document.querySelectorAll(".amount-btn");
+    const donateBtn = document.getElementById("donateBtn");
+    const donateBtnText = document.getElementById("donateBtnText");
+    let selectedAmount = 1;
+
+    const coffeeMap = {
+      1: "☕ Offri un caffè — €1",
+      3: "☕☕ Offri due caffè — €3",
+      5: "☕☕☕ Offri tre caffè — €5",
+      10: "🏆 Offri una pizza — €10",
+    };
+
+    amounts.forEach(btn => {
+      btn.addEventListener("click", () => {
+        amounts.forEach(b => b.classList.remove("selected"));
+        btn.classList.add("selected");
+        selectedAmount = parseInt(btn.dataset.amount);
+        donateBtnText.textContent = coffeeMap[selectedAmount] || `Dona €${selectedAmount}`;
+      });
+    });
+
+    // Burger
+    const burger = document.getElementById("burger");
+    const menu   = document.getElementById("mobileMenu");
+    burger.addEventListener("click", () => menu.classList.toggle("open"));
+    document.querySelectorAll(".mob-link").forEach(l =>
+      l.addEventListener("click", () => menu.classList.remove("open"))
+    );
+  </script>
+</body>
+</html>
